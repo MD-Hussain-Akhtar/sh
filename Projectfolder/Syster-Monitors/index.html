@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>System Monitor Graph</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>🚀 System Monitor Dashboard (Graph)</h1>
+
+  <div class="chart-container">
+    <canvas id="memoryChart"></canvas>
+  </div>
+  <div class="chart-container">
+    <canvas id="cpuChart"></canvas>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+
+    const memoryCtx = document.getElementById('memoryChart').getContext('2d');
+    const memoryChart = new Chart(memoryCtx, {
+      type: 'line',
+      data: {
+        labels: [],
+        datasets: [
+          { label: 'Used Memory (GB)', data: [], borderColor: 'red', fill: false },
+          { label: 'Free Memory (GB)', data: [], borderColor: 'green', fill: false }
+        ]
+      },
+      options: { responsive: true, animation: false }
+    });
+
+    const cpuCtx = document.getElementById('cpuChart').getContext('2d');
+    const cpuChart = new Chart(cpuCtx, {
+      type: 'line',
+      data: { labels: [], datasets: [{ label: 'CPU Load', data: [], borderColor: 'orange', fill: false }] },
+      options: { responsive: true, animation: false }
+    });
+
+    function formatGB(bytes) { return (bytes / (1024*1024*1024)).toFixed(2); }
+
+    socket.on('systemData', (data) => {
+      const time = new Date().toLocaleTimeString();
+
+      // Memory Chart
+      memoryChart.data.labels.push(time);
+      memoryChart.data.datasets[0].data.push(formatGB(data.usedMemory));
+      memoryChart.data.datasets[1].data.push(formatGB(data.freeMemory));
+      if(memoryChart.data.labels.length > 20) {
+        memoryChart.data.labels.shift();
+        memoryChart.data.datasets.forEach(ds => ds.data.shift());
+      }
+      memoryChart.update();
+
+      // CPU Chart (using load avg of 1 min)
+      cpuChart.data.labels.push(time);
+      cpuChart.data.datasets[0].data.push(data.load[0]);
+      if(cpuChart.data.labels.length > 20) {
+        cpuChart.data.labels.shift();
+        cpuChart.data.datasets[0].data.shift();
+      }
+      cpuChart.update();
+    });
+  </script>
+</body>
+</html>

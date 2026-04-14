@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List</title>
+</head>
+<body>
+
+<h1>Product Details</h1>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Image</th>
+        <th>Password</th>
+        <th>Actions</th>
+    </tr>
+
+    <% data.forEach(item => { %>
+        <tr>
+            <td><%= item.name %></td>
+            <td><%= item.email %></td>
+            <td>
+                <img src="<%= item.img %>" alt="Product Image" width="100">
+            </td>
+            <td><%= item.password %></td>
+
+            <!-- ACTIONS -->
+            <td>
+                <a href="/edit/<%= item.id %>">Edit</a> |
+                <a href="/delete/<%= item.id %>" onclick="return confirm('Are you sure?')">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    <% }) %>
+
+</table>
+
+</body>
+</html>

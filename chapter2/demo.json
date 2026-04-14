@@ -1,0 +1,40 @@
+{
+  "students": [
+    {
+      "userName": "hussain",
+      "gender": "male"
+    },
+    {
+      "userName": "mallick",
+      "gender": "male"
+    },
+    {
+      "userName": "faiza mallick",
+      "gender": "female"
+    },
+    {
+      "userName": "hussain",
+      "gender": "male"
+    },
+    {
+      "userName": "husssain akhter",
+      "gender": "male"
+    },
+    {
+      "userName": "maddahm",
+      "gender": "female"
+    },
+    {
+      "userName": "sdsds",
+      "gender": "male"
+    },
+    {
+      "userName": "xcdfde",
+      "gender": "male"
+    },
+    {
+      "userName": "sdsds",
+      "gender": "male"
+    }
+  ]
+}

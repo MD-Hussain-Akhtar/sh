@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/output.css">
+  <title>Navbar</title>
+</head>
+
+<body class="bg-gray-100">
+
+  <nav class="bg-white shadow-md">
+    <ul class="flex gap-6 p-4 justify-center items-center">
+
+      <li>
+        <a href="/"
+          class="px-4 py-2 rounded-full transition duration-300
+          hover:bg-amber-100 hover:text-amber-600
+          <%= active === 'Home' ? 'bg-amber-400 text-white font-semibold shadow' : 'text-gray-700' %>">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="/about"
+          class="px-4 py-2 rounded-full transition duration-300
+          hover:bg-amber-100 hover:text-amber-600
+          <%= active === 'About' ? 'bg-amber-400 text-white font-semibold shadow' : 'text-gray-700' %>">
+          About
+        </a>
+      </li>
+
+      <li>
+        <a href="/contact"
+          class="px-4 py-2 rounded-full transition duration-300
+          hover:bg-amber-100 hover:text-amber-600
+          <%= active === 'Contact' ? 'bg-amber-400 text-white font-semibold shadow' : 'text-gray-700' %>">
+          Contact
+        </a>
+      </li>
+     <li>
+        <a href="/Form"
+          class="px-4 py-2 rounded-full transition duration-300
+          hover:bg-amber-100 hover:text-amber-600
+          <%= active === 'Form' ? 'bg-amber-400 text-white font-semibold shadow' : 'text-gray-700' %>">
+          Form
+        </a>
+      </li>
+      <li>
+        <a href="/host"
+          class="px-4 py-2 rounded-full transition duration-300
+          hover:bg-amber-100 hover:text-amber-600
+          <%= active === 'Host' ? 'bg-amber-400 text-white font-semibold shadow' : 'text-gray-700' %>">
+          Host
+        </a>
+      </li>
+
+    </ul>
+  </nav>
+
+</body>
+</html>

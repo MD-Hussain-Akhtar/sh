@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link href="/input.css" rel="stylesheet">
+    <title>Registration Form</title>
+</head>
+<body>
+    
+    <h1 class="bg-amber-400">Registration Form</h1>
+    <form action="/submit" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" placeholder="enter name" >
+        <br><br>
+        <label for="email">Email:</label>
+        <input type="text" id="email" name="email" placeholder="enter email" >
+        <br><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" placeholder="enter password">
+        <br><br>
+        <label for="website">Website:</label>
+        <input type="url" id="website" placeholder="image url" name="img">
+        <button class="bg-red-500" type="submit">Register</button>
+    </form>
+</body>
+</html>

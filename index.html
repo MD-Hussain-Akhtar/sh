@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="sendSOS()">🚑 SOS</button>
+
+<script>
+function sendSOS() {
+  navigator.geolocation.getCurrentPosition(function(position) {
+    
+    let lat = position.coords.latitude;
+    let lon = position.coords.longitude;
+
+    let message = `Emergency! My location: https://maps.google.com/?q=${lat},${lon}`;
+
+    alert(message);
+
+    // WhatsApp message send (optional)
+    window.open(`https://wa.me/?text=${encodeURIComponent(message)}`);
+
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Code</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+  <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-sm text-center">
+    <h1 class="text-2xl font-bold mb-6">Enter Verification Code</h1>
+
+    <div id="otp" class="flex justify-between mb-4">
+      <input type="text" maxlength="1" class="otp-input w-12 h-12 border rounded text-center text-xl" />
+      <input type="text" maxlength="1" class="otp-input w-12 h-12 border rounded text-center text-xl" />
+      <input type="text" maxlength="1" class="otp-input w-12 h-12 border rounded text-center text-xl" />
+      <input type="text" maxlength="1" class="otp-input w-12 h-12 border rounded text-center text-xl" />
+    </div>
+
+    <button id="verifyCode" class="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600">Verify</button>
+    <p id="message" class="text-red-500 mt-2"></p>
+  </div>
+
+  <script>
+    const inputs = document.querySelectorAll('.otp-input');
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', () => {
+        if (input.value.length === 1 && index < inputs.length - 1) {
+          inputs[index + 1].focus(); // move to next box
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && input.value === '' && index > 0) {
+          inputs[index - 1].focus(); // move back on delete
+        }
+      });
+    });
+
+    document.getElementById('verifyCode').addEventListener('click', async () => {
+      const code = Array.from(inputs).map(i => i.value).join('');
+      if (code.length < 4) {
+        document.getElementById('message').innerText = 'Enter all 4 digits';
+        return;
+      }
+
+      // Replace this with your phone variable from query string
+      const urlParams = new URLSearchParams(window.location.search);
+      const phone = urlParams.get('phone');
+
+      try {
+        const res = await fetch('http://localhost:5000/verify-code', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, code })
+        });
+        const data = await res.json();
+
+        const messageEl = document.getElementById('message');
+        if (data.success) {
+             setTimeout(() => {
+            window.location.href = 'Home.html';
+            console.log("your server location is Home buttom")
+          }, 300);
+          messageEl.classList.remove('text-red-500');
+          messageEl.classList.add('text-green-500');
+          messageEl.innerText = 'Phone verified successfully!';
+        } else {
+       
+          messageEl.innerText = data.message || 'Incorrect code';
+        }
+      } catch (err) {
+        document.getElementById('message').innerText = 'Server error. Try again.';
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+
+</html>
